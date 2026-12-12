@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Sayan Namasudra | Portfolio </title>
+
+  <style>
+    /* ---------- Colors & basics ---------- */
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --ink: #101828;
+      --muted: #5b6477;
+      --line: #dde2ec;
+      --accent: #2b59ff;
+      --accent-ink: #ffffff;
+    }
+
+    /* Dark theme (toggled with the button in the header) */
+    [data-theme="dark"] {
+      --bg: #0e1320;
+      --surface: #161d2e;
+      --ink: #eef1f8;
+      --muted: #9aa5bd;
+      --line: #263049;
+      --accent: #6b8cff;
+      --accent-ink: #0e1320;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1000px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    section { padding: 5rem 0; }
+     
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav ul a:hover { color: var(--ink); }
+
+    .icon-btn {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .menu-btn { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 7rem 0 5rem; }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+    }
+
+    .hero p {
+      margin-top: 1.5rem;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+
+    .btn.secondary:hover { border-color: var(--accent); }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-grid p + p { margin-top: 1rem; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      align-content: flex-start;
+    }
+
+    .skills li {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Projects ---------- */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+
+     .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .project h3 { font-size: 1.15rem; }
+    .project p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .project .tags { font-size: 0.85rem; color: var(--muted); }
+    .project a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .project a:hover { text-decoration: underline; }
+
+    .project.hidden { display: none; }
+
+    /* ---------- Contact ---------- */
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 520px;
+    }
+
+    label { font-size: 0.9rem; font-weight: 600; }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 0.3rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    #form-status { min-height: 1.5rem; font-size: 0.95rem; }
+    #form-status.error { color: #d92d20; }
+    #form-status.ok { color: #12a150; }
+
+
+     /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 720px) {
+      .menu-btn { display: inline-block; }
+
+      .nav ul {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.25rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav ul.open { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      section { padding: 3.5rem 0; }
+      .hero { padding: 4.5rem 0 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">Sayan Namasudra</a>
+
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="icon-btn" id="theme-toggle" aria-label="Switch color theme">Dark</button></li>
+      </ul>
+
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Hi, I'm Sayan Namasudra.</h1>
+        <p>
+          I'm currently student in IISER Bhopal pursuing a B-Tech degree in Data Science and Engineering Department.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn">See my projects</a>
+          <a href="#contact" class="btn secondary">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about">
+      <div class="container">
+        <h2>About me</h2>
+        <div class="about-grid">
+          <div>
+            <p>
+              I'm a student and self-taught developer. I started with HTML and
+              CSS, and now I enjoy building small apps with JavaScript.
+            </p>
+            <p>
+              When I'm not coding, I like reading, playing Basketball and
+              exploring new tools.
+            </p>
+          </div>
+          <ul class="skills">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Git</li>
+            <li>Python</li>
+            <li>C progamming</li>
+            <li>React</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+      <!-- ===== Projects ===== -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="app">Apps</button>
+        </div>
+
+        <div class="projects">
+          <article class="project" data-category="web">
+            <h3>Personal Blog</h3>
+            <p>A simple blog where I write about what I'm learning.</p>
+            <span class="tags">HTML, CSS</span>
+            <a href="#">View project</a>
+          </article>
+
+          <article class="project" data-category="app">
+            <h3>Todo List</h3>
+            <p>Add, complete and delete tasks. Saves your list in the browser.</p>
+            <span class="tags">JavaScript</span>
+            <a href="#">View project</a>
+          </article>
+
+          <article class="project" data-category="web">
+            <h3>Restaurant Landing Page</h3>
+            <p>A responsive page with a menu, photos and a booking form.</p>
+            <span class="tags">HTML, CSS, JavaScript</span>
+            <a href="#">View project</a>
+          </article>
+
+          <article class="project" data-category="app">
+            <h3>Weather App</h3>
+            <p>Search any city and see the current weather and forecast.</p>
+            <span class="tags">JavaScript, API</span>
+            <a href="#">View project</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+      <!-- ===== Contact ===== -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <form id="contact-form" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message"></textarea>
+          </div>
+          <button type="submit" class="btn">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Your Name. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Mobile menu ----------
+    const menuBtn = document.getElementById("menu-btn");
+    const navLinks = document.getElementById("nav-links");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Close the menu after clicking a link
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+
+    // ---------- Dark / light theme ----------
+    const themeBtn = document.getElementById("theme-toggle");
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+
+    // Start with the visitor's system preference
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(prefersDark ? "dark" : "light");
+
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // ---------- Project filter ----------
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projects = document.querySelectorAll(".project");
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        projects.forEach(project => {
+          const show = filter === "all" || project.dataset.category === filter;
+          project.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+
+// ---------- Contact form ----------
+const form = document.getElementById("contact-form");
+const status = document.getElementById("form-status");
+const submitBtn = form.querySelector('button[type="submit"]');
+
+// Replace this with your actual Formspree endpoint
+const FORMSPREE_URL = "https://formspree.io/f/xrpkpvqn";
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+    status.className = "";
+
+    // Check empty fields
+    if (!name || !email || !message) {
+        status.textContent =
+            "Please fill in your name, email and message.";
+        status.classList.add("error");
+        return;
+    }
+
+    // Validate email
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        status.textContent = "Please enter a valid email address.";
+        status.classList.add("error");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    try {
+        const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            status.textContent =
+                "Thank you, " + name + "! Your message has been sent successfully.";
+            status.classList.add("ok");
+            form.reset();
+        } else {
+            status.textContent =
+                "Something went wrong. Please try again.";
+            status.classList.add("error");
+        }
+
+    } catch (error) {
+        status.textContent =
+            "Unable to send your message. Please check your internet connection.";
+        status.classList.add("error");
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send message";
+});
+
+
+    // ---------- Footer year ----------
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+                                                                                                                                                                                                       
+
